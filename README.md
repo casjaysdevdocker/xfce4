@@ -19,8 +19,8 @@ dockermgr update xfce4
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/xfce4/xfce4/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/xfce4/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/xfce4/xfce4/latest/rootfs"
+mkdir -p "/srv/$USER/docker/xfce4/rootfs"
 git clone "https://github.com/dockermgr/xfce4" "$HOME/.local/share/CasjaysDev/dockermgr/xfce4"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/xfce4/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=xfce4
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/xfce4/xfce4/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/xfce4/xfce4/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/xfce4/xfce4/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/xfce4/xfce4/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
